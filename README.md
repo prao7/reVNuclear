@@ -23,7 +23,7 @@ The only policy selection is `ec_year`. Use `all` to compare 2023–2026 geograp
 All model costs use **constant 2023 USD**. The [reference inputs](input_data/nuclear_economics/federal_policy_reference.csv) retain the source years. [BLS annual U.S. city average CPI-U](https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm) converts 2019 transmission prices by 304.702 / 255.657 and the 2025 production credit by 304.702 / 321.943. ATB already uses 2023 dollars. The scenario records the factors and policy inputs in `scenario.json`.
 
 1. Assign each original grid cell center to its 2020 census tract. Either statistical-area or coal-closure qualification gives a single bonus. Brownfields are excluded. Cells with zero or multiple matches retain unknown eligibility. Stage 4 assumes standard credits without a geographic bonus there and flags them as `unresolved`.
-2. Start with ATB R&D financing. Replace generic grid CAPEX with the Stage 2 cost per kW. The `atb` option retains the published allowance and `none` removes it. Only financed reactor capital enters the modeled investment credit basis. The full project pays annualized grid costs. Construction financing is included once.
+2. Start with ATB R&D financing. Apply the [coal-to-nuclear savings](#coal-to-nuclear-retirement-screen) to qualifying cells before comparing credits. Replace generic grid CAPEX with the Stage 2 cost per kW. The `atb` option retains the published allowance and `none` removes it. Only financed reactor capital enters the modeled investment credit basis. The full project pays annualized grid costs. Construction financing is included once.
 3. Use the [NLR ATB equations](https://atb.nlr.gov/electricity/2025/equations_%26_variables) and [2025 v2 workbook](https://data.openei.org/files/8759/2025_v2_Workbook_11-11-2026.xlsx), Nuclear rows 218–230 and Tax Credits rows 43–44. Recover tax × discounted depreciation as `D = 1 − (1 − tax) × FCR / CRF`. For effective ITC fraction `i`, use `CRF × (1 − D × (1 − i/2) − i) / (1 − tax)` on reactor capital. Assume 96% ITC and 97% PTC proceeds after transfer discounts. Financing stays fixed at R&D across alternatives, so results can differ from the embedded ATB tax case.
 4. Assume a 30% ITC or 40% with the bonus. Use the enhanced 2025 PTC reference of $30/MWh in nominal 2025 USD, equivalent to $28.3934/MWh in 2023 USD, with a 10% relative bonus. Multiply the retained production credit by `CRF / CRF_10 / (1 − tax)` at real WACC to levelize ten years of credits. See [IRS Notice 2025-38](https://www.irs.gov/irb/2025-38_IRB), [Notice 2026-39](https://www.irs.gov/irb/2026-27_irb) and [energy community guidance](https://www.irs.gov/credits-deductions/frequently-asked-questions-for-energy-communities).
 5. Choose the lowest LCOE among no credit, ITC and PTC. Federal savings compare with no credit. Bonus savings compare with the same site's best option without the geographic bonus.
@@ -190,3 +190,35 @@ Use the **statistical-area list** in effect on the date being modeled. Each file
 For **coal closures**, start with 2024 NETL tracts where at least one of `Mine_Closure`, `Generator_Closure`, or `Adjacent_to_Closure` is `Yes`. Add the 2025 tracts for the 2025 list and both years’ additions for the 2026 list. The IRS supplied the `Reason` column only in 2026, so it is blank in 2025.
 
 Read `geoid_county_2020` (5 digits) and `geoid_tract_2020` (11 digits) as text to preserve leading zeros.
+
+## Coal-to-nuclear retirement screen
+
+```sh
+python3 -m src.cli --supply-curve --c2n --scenario Moderate --ec-year 2026
+python3 -m src.cli --supply-curve --c2n --scenario all --ec-year all
+```
+
+Stage 4 automatically prices reuse at cells containing retired coal units, including the smaller fleet alternatives. The optional `--c2n` command above runs just the retirement analysis and writes a separate `c2n/` directory. Its results overlap the statewide curve. Never add the two capacity totals together.
+
+### National EIA inputs
+
+Run `python3 -m src.eia860` to rebuild the two national Parquet files. The importer caches each original ZIP under [raw](input_data/eia860/raw/) and reads the generator and plant schedules from the [EIA-860 annual releases for 2001–2025](https://www.eia.gov/electricity/data/eia860/). It supplements those 25 filings with the [October 2026 EIA-860M workbook](https://www.eia.gov/electricity/data/eia860m/), a preliminary operating and retirement update. The reporting window begins in 2001. Some filings also record earlier retirements.
+
+- [coal_history.parquet](input_data/eia860/coal_history.parquet) retains primary coal fuel codes ANT, BIT, LIG, SUB, WC, RC and SC by report year. The 2026 observations use the October snapshot. Monthly operating and retired sheets are normalized to OP and RE. Proposed and canceled generators are excluded.
+- [retired_coal.parquet](input_data/eia860/retired_coal.parquet) retains only the latest observed status for each plant ID and generator ID across all fuels when that status is RE and the primary fuel is coal. This preserves retirements that disappear from later filings and excludes later fuel conversions and reactivations under the same ID. An absent record alone never establishes retirement. Changes to generator identifiers can affect historical matching. Eight retired records lack coordinates, all outside Texas.
+
+The extracts contain 37,242 coal observations across 1,880 distinct generator keys. The latest-status screen identifies 946 retired keys across 397 plants nationally. Texas has 18 retired generators totaling 8,170.4 MW. Run `python3 -m unittest discover -s tests` to check the inputs, retirement selection and investment adjustments.
+
+### Applying the cost reduction
+
+[2025 Electricity ATB, Nuclear, Table 11](https://atb.nlr.gov/electricity/2025/nuclear) gives potential overnight capital cost reductions for reuse of existing coal infrastructure. The [input CSV](input_data/nuclear_economics/atb_2025_c2n_table11.csv) stores positive savings fractions.
+
+| Reactor family | Conservative | Moderate | Advanced |
+| --- | ---: | ---: | ---: |
+| Large | 15% | 20% | 25% |
+| SMR | 17% | 26% | 34% |
+
+- `plants.csv` and the retirement map cover every Texas plant with at least one reported retired coal unit. Sum only retired generator nameplate MW per plant, including partial closures. Scheduled retirements and operating units contribute zero. The cell containing the plant coordinate determines the siting limit. A shared cell gets at most one project and cannot pool separate plant IDs.
+- `options_YEAR.csv` compares identical whole-unit fleets capped by the smaller of the retired MW and mapped capacity. `supply_curve_YEAR.csv` selects the largest fitting design per cell. Stage 4 retains its original mapped capacity and applies savings only if the entire selected project fits within retired MW. Both runs price transmission and determine policy eligibility at the cell center. A retirement does not automatically confer a tax bonus.
+- Subtract the matching fraction of overnight cost from reactor capital, hold construction financing, grid charges and operating costs fixed, then recompute the credit choice. Table 11 supplies no MMR reduction. Compare `reference_capex_usd_kw` with `capex_usd_kw` and `reference_lcoe` with `optimal_lcoe`. The savings columns are `occ_savings_usd_kw` and `savings_usd_mwh`, in 2023 USD.
+- The statewide screen finds 18 retired units at 10 Texas plants. Seven cells fit 1,650 MWe in total. Sandow No 5 falls in a constrained cell. Oklaunion and Norit fall below the smallest modeled SMR. These results assume potential reuse. The model cannot verify site availability, asset condition, cooling, licensing, remediation or transferable interconnection rights.
