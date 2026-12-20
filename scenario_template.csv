@@ -1,0 +1,25 @@
+section,parameter,selected_value,allowed_values,units,availability,description
+Run,case_name,texas_reference,unique name,,existing,Use a distinct name for each saved scenario.
+Run,stage,4,1 | 2 | 3 | 4,stage,partial,1 siting / 2 interconnection / 3 energy communities / 4 economics.
+Run,output_dir,outputs/scenarios/texas_reference,folder,path,existing,Use a separate directory for each case.
+Siting,raster,input_data/land_exclusion_data/tx_data/texas.tif,GeoTIFF,path,existing,Keep colormap_fig2.txt beside the raster.
+Siting,assignment,largest,largest | nested,,partial,Largest assigns one class per cell. Nested would allow smaller alternatives at the same cell.
+Siting,technology,all,all | MMR | SMR | LWR,,existing,Filter candidate projects by technology family.
+Siting,unit_mwe,all,all | 1 | 10 | 20 | 50 | 100 | 250 | 500 | 1000 | 1600,MWe,existing,Filter by largest mapped size. Smaller fleets are evaluated separately.
+Grid,system_dir,input_data/TAMU_ERCOT_Model,folder,path,existing,Local PowerSystems JSON directory.
+Grid,system,tamu_DA_LVLr_BasePV_sys.json,tamu_DA_LVLr_BasePV_sys.json | tamu_DA_sys_LVLred.json | dwpt-bpv-lvlr-A0_T0_sys.json | dwpt-hs-lvlr-A100_T100_sys.json,filename,existing,Select a system rather than its validation descriptor.
+Grid,cost_dir,input_data/interconnection_costs,folder,path,existing,Contains Table 5 line costs and Table 9 substation costs in 2019 USD plus reactor_spur_scenario.csv.
+Grid,cost_region,southeast_ercot,southeast_ercot | teppc | sce_caiso_nyiso_isone_pjm | miso_spp,,partial,Stage 3 and 4 can select a regional sensitivity.
+Grid,connection_method,nearest_compatible,nearest_compatible | least_cost | capacity_constrained,,partial,Only nearest active compatible bus is implemented.
+Grid,routing_factor,1,number >= 1,multiplier,existing,Multiply straight-line distance by this factor before pricing the spur.
+Grid,max_distance_miles,,positive number or blank,miles,existing,Blank means no connection distance cutoff.
+Grid,headroom_file,,bus capacity CSV,path,proposed,Required for capacity_constrained. Specify available injection MW for each bus.
+Policy,ec_year,all,2023 | 2024 | 2025 | 2026 | all,release year,existing,Select the energy community map year. Stage 4 compares credits automatically for each site and year.
+Economics,atb_input,input_data/nuclear_economics/atb_2025_v2_nuclear.csv,ATB nuclear CSV,path,existing,NLR Electricity ATB 2025 v2.0.0 in 2023 USD.
+Economics,reactor_mapping,input_data/nuclear_economics/reactor_mapping.csv,mapping CSV,path,existing,Maps nine unit sizes to three ATB benchmarks.
+Economics,projection_year,2030,2030 through 2060 inclusive,year,existing,Choose an integer independently of the energy community release.
+Economics,scenario,Moderate,Conservative | Moderate | Advanced | all,,existing,Select one ATB scenario or all three.
+Economics,recovery_years,60,20 | 30 | 60,years,existing,ATB capital recovery period.
+Economics,grid_cost_source,stage2,stage2 | atb | none,,existing,Replace the ATB grid allowance with Stage 2 costs or retain the ATB value or remove grid costs.
+Outputs,transmission_overlay,true,true | false,,partial,Show modeled lines on Stage 3 and 4 maps.
+Outputs,figure_format,both,PNG | PDF | both,,partial,Stage 3 and 4 output formats.

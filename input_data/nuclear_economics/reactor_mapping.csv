@@ -1,0 +1,10 @@
+technology,max_unit_mwe,atb_technology,reference_mwe
+MMR,1,Nuclear - Microreactor,6.2
+MMR,10,Nuclear - Microreactor,6.2
+MMR,20,Nuclear - Microreactor,6.2
+SMR,50,Nuclear - Small,300
+SMR,100,Nuclear - Small,300
+SMR,250,Nuclear - Small,300
+SMR,500,Nuclear - Small,300
+LWR,1000,Nuclear - Large,1000
+LWR,1600,Nuclear - Large,1000
