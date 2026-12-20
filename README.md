@@ -1,6 +1,125 @@
 # Nuclear Supply Curves
 This is the public repository for creating supply curves for Nuclear Reactors. A test case is first created for the Texas ERCOT system
 
+## Run the Texas economic screen
+
+From the repository root install `requirements.txt`. The local TAMU JSON must be present. The first run needs internet access unless the Census ZIP is already cached.
+
+```sh
+python3 -m src.cli --supply-curve --stage 4 --scenario all
+python3 -m src.cli --supply-curve --stage 4 --scenario Moderate --ec-year 2026
+python3 -m src.cli --supply-curve --stage 3 --ec-year 2026
+python3 -m src.cli --supply-curve --config scenario_template.csv
+```
+
+Stage 4 rebuilds the candidates, connections and eligibility joins directly from input files. The default case is 2030 Moderate with a 60-year recovery period. Use `--scenario all` for Conservative, Moderate and Advanced, or choose one. Each case has a folder under `outputs/supply_curve/stage4/`, for example `2030_Moderate_60yr/`. Stage 3 alone exports the eligibility map and spatial data. Both cover the Texas raster, including places outside ERCOT.
+
+Copy [scenario_template.csv](scenario_template.csv) and edit `selected_value` for a Stage 3 or 4 run. Use a separate `output_dir` per case to keep prior files separate. Explicit CLI paths, stage and eligibility year override CSV selections. Run standalone stages 1 and 2 with CLI flags. Nested assignments, network capacity limits and least-cost routing are future scenarios.
+
+The only policy selection is `ec_year`. Use `all` to compare 2023–2026 geographic designations against the same ATB projection and credit assumptions. These are counterfactual geography comparisons. The model assumes enhanced credit eligibility, fixed real policy terms and no phaseout. It does not predict future law or determine a project's eligibility.
+
+## Stage 3 and 4 methods
+
+All model costs use **constant 2023 USD**. The [reference inputs](input_data/nuclear_economics/federal_policy_reference.csv) retain the source years. [BLS annual U.S. city average CPI-U](https://www.bls.gov/regions/mid-atlantic/data/ConsumerPriceIndexAnnualandSemiAnnual_Table.htm) converts 2019 transmission prices by 304.702 / 255.657 and the 2025 production credit by 304.702 / 321.943. ATB already uses 2023 dollars. The scenario records the factors and policy inputs in `scenario.json`.
+
+1. Assign each original grid cell center to its 2020 census tract. Either statistical-area or coal-closure qualification gives a single bonus. Brownfields are excluded. Cells with zero or multiple matches retain unknown eligibility. Stage 4 assumes standard credits without a geographic bonus there and flags them as `unresolved`.
+2. Start with ATB R&D financing. Replace generic grid CAPEX with the Stage 2 cost per kW. The `atb` option retains the published allowance and `none` removes it. Only financed reactor capital enters the modeled investment credit basis. The full project pays annualized grid costs. Construction financing is included once.
+3. Use the [NLR ATB equations](https://atb.nlr.gov/electricity/2025/equations_%26_variables) and [2025 v2 workbook](https://data.openei.org/files/8759/2025_v2_Workbook_11-11-2026.xlsx), Nuclear rows 218–230 and Tax Credits rows 43–44. Recover tax × discounted depreciation as `D = 1 − (1 − tax) × FCR / CRF`. For effective ITC fraction `i`, use `CRF × (1 − D × (1 − i/2) − i) / (1 − tax)` on reactor capital. Assume 96% ITC and 97% PTC proceeds after transfer discounts. Financing stays fixed at R&D across alternatives, so results can differ from the embedded ATB tax case.
+4. Assume a 30% ITC or 40% with the bonus. Use the enhanced 2025 PTC reference of $30/MWh in nominal 2025 USD, equivalent to $28.3934/MWh in 2023 USD, with a 10% relative bonus. Multiply the retained production credit by `CRF / CRF_10 / (1 − tax)` at real WACC to levelize ten years of credits. See [IRS Notice 2025-38](https://www.irs.gov/irb/2025-38_IRB), [Notice 2026-39](https://www.irs.gov/irb/2026-27_irb) and [energy community guidance](https://www.irs.gov/credits-deductions/frequently-asked-questions-for-energy-communities).
+5. Choose the lowest LCOE among no credit, ITC and PTC. Federal savings compare with no credit. Bonus savings compare with the same site's best option without the geographic bonus.
+
+## Reading a Stage 4 supply map
+
+The statewide Texas raster is a proxy for ERCOT. Each ATB case and energy community release has **one map**. Color shows minimum net LCOE for one reactor at the cell's largest mapped size. The credit comparison never substitutes a cheaper smaller design. The default includes one Stage 2 connection, and the lines show modeled bus pairs. The fixed log color scale spans 20–1,000 in 2023 USD/MWh. The data retain the full range.
+
+- `site_cost_YEAR.tif` has two bands on the source grid. Band 1 is selected MWe. Band 2 is net 2023 USD/MWh. Outside the source mask both bands are missing. Excluded, unclassified and filtered cells have zero selected capacity and undefined generation cost. PDF and PNG are views of the same map.
+- `economics_YEAR.parquet` stores the candidate geometry, site limit, selected capacity, connection, subsidy, alternative credit costs and net annualized cost. `optimal_lcoe` is net USD/MWh. `net_annual_cost_usd` is annual MWh times net LCOE.
+- `supply_curve_YEAR.csv` orders the mapped cells by net cost, with a cumulative sum of screened MWe. Each location appears once. The sum is a screening scenario only. Adjacent candidate cells may overlap, and grid headroom and site footprints have not been assessed.
+- `alternatives_YEAR.parquet` contains separate SMR and MMR configurations keyed by `cell_id` and `unit_mwe`. Join on `cell_id` to recover geography. These mutually exclusive options do not contribute to mapped or cumulative capacity.
+- `site_summary.csv` in the output root summarizes the current invocation. Case folders include `atb_case.csv` and `scenario.json`.
+
+### Whole-unit alternatives
+
+Each cell's maximum rating serves as a hypothetical aggregate site limit. For each smaller SMR or MMR design, compute `unit_count = floor(max_unit_mwe / unit_mwe)` and retain configurations with at least two units. A 1,600 MWe cell fits six 250 MWe SMRs, leaving 100 MWe unused. Only homogeneous fleets are evaluated. This is a capacity screen and does not establish physical multi-unit feasibility.
+
+One shared connection is sized to installed MWe, using the next configured spur class for intermediate totals. Its cost per kW divides the shared expenditure by installed kW. Annual generation uses the same installed capacity. The ATB benchmark, financing and subsidy comparison follow the smaller design's family. No extra multi-unit discount or premium is assumed. Equal installed capacity within a family can therefore yield identical LCOE for different counts.
+
+```python
+import pandas as pd
+from pathlib import Path
+
+case = Path("outputs/supply_curve/stage4/2030_Moderate_60yr")
+options = pd.read_parquet(case / "alternatives_2026.parquet")
+cell = options.loc[options.max_unit_mwe == 1600, "cell_id"].iloc[0]
+print(options.loc[options.cell_id == cell,
+                  ["unit_mwe", "unit_count", "capacity_mwe", "unused_mwe", "optimal_lcoe"]])
+```
+
+## Stage 1 technical supply curve
+
+From the repository root, install the dependencies and run the statewide Texas screen.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 -m src.cli --supply-curve
+```
+
+Stage 1 assumes the mapped class is the largest suitable unit at each cell. It assigns that rating once and excludes constraints, unclassified values and no-data cells. The default input is `input_data/land_exclusion_data/tx_data/texas.tif`. Override it with `--input PATH` and keep the legend alongside the raster.
+
+Results go to `outputs/supply_curve/stage1/` unless you pass `--output PATH`.
+
+- `candidate_cells.parquet` stores source cell centers, reactor classes and maximum ratings. The zero-based cell ID is row × raster width + column.
+- `supply_curve.csv` counts each maximum rating separately. The cumulative count includes all cells at or above that rating. Its percentage uses only the classified candidates as the denominator.
+- `siting_map` and `supply_curve` are saved as PDFs and 600 dpi PNGs. The map percentages include all non-missing cells, including constrained cells.
+
+Adjacent cells can represent competing locations for a single project. This stage measures siting opportunities. Estimating buildable MW or costs requires further assumptions about project footprints, grid connections and economics.
+
+## Stage 2 transmission interconnection costs
+
+```sh
+python3 -m src.cli --supply-curve --stage 2
+```
+
+This command builds the Stage 1 candidates from the raster and uses the local TAMU BasePV JSON. Select a different system with `--system PATH`, a different cost folder with `--costs PATH`, or an output directory with `--output PATH`. The default output is `outputs/supply_curve/stage2/`.
+
+Lopez, A., Pinchuk, P., Gleason, M., Cole, W., et al. (2024). *Solar Photovoltaics and Land-Based Wind Technical Potential and Supply Curves for the Contiguous United States: 2023 Edition*. NREL/TP-6A20-87843, §2.4. The two CSVs retain all four regional columns in 2019 US dollars. The report uses Southeast estimates as a proxy for ERCOT. These are renewable project screening assumptions applied here to nuclear candidates.
+
+| Source | Input | Units |
+| --- | --- | --- |
+| [Table 9, Regional Substation Upgrade Costs](https://docs.nlr.gov/docs/fy24osti/87843.pdf#page=30) | [Substation upgrades](input_data/interconnection_costs/table9_substation_2019_usd.csv) | USD per connection |
+| [Table 5, Regional Baseline Transmission Costs](https://docs.nlr.gov/docs/fy24osti/87843.pdf#page=22) | [Baseline line construction](input_data/interconnection_costs/table5_line_2019_usd_per_mile.csv) | USD per mile, pastureland baseline |
+
+The [reactor scenario](input_data/interconnection_costs/reactor_spur_scenario.csv) assigns the proposed spur voltage independently of the existing bus voltage. This study assumes 69 kV through 100 MWe, 230 kV at 250 MWe and 500 kV above 400 MWe. The source jumps from 400 MW to >1,500 MW, so the 500 and 1,000 MWe assignments are extrapolations. No current reactor class uses 138 kV.
+
+For each cell, select the nearest active line endpoint at or above the spur voltage by straight-line distance in EPSG:5070. Charge both tables at the spur voltage. A 69 kV spur can therefore connect to a modeled 115 or 161 kV bus. The estimate excludes separate voltage conversion, routing, terrain adjustments, reinforcement and available injection capacity. It applies no distance cutoff or ERCOT boundary mask.
+
+- `substation_cost` maps the fixed Table 9 amount. `interconnection_cost` maps (fixed USD + miles × USD/mile) divided by maximum unit kW. Both include modeled transmission lines and export to PDF and PNG.
+- `connections.parquet` retains candidate IDs, projected centers, POI bus IDs, both voltages, miles and itemized costs. `cost_summary.csv` reports medians by reactor size. All modeled costs use 2023 USD.
+
+## Nuclear economics inputs for Stage 4
+
+Mirletz, B., et al. *2025 Annual Technology Baseline (ATB) Cost and Performance Data for Electricity Generation Technologies*, National Laboratory of the Rockies (NLR), [OEDI submission 8759](https://data.openei.org/submissions/8759), Electricity v2.0.0. See [nuclear assumptions](https://atb.nlr.gov/electricity/2025/nuclear) and [definitions and dollar year](https://atb.nlr.gov/electricity/2025/definitions).
+
+The [nuclear input CSV](input_data/nuclear_economics/atb_2025_v2_nuclear.csv) contains 1,674 combinations of three technologies, 2030–2060 projection years, Conservative/Moderate/Advanced scenarios, 20/30/60-year capital recovery periods and two financial cases. Monetary values use 2023 USD. Rates and capacity factors are fractions. The ATB describes early commercial offerings. Its scenarios should not be relabeled FOAK or NOAK.
+
+```sh
+python3 -m src.atb --year 2030 --scenario Moderate --recovery-years 60 --case 'R&D'
+```
+
+These are repository defaults. The [reactor mapping](input_data/nuclear_economics/reactor_mapping.csv) applies the same per-kW and per-MWh parameters within each family. This is a screening assumption. The ATB does not supply nine size-specific cost estimates.
+
+| Raster family | Unit sizes (MWe) | ATB benchmark | Reference MWe |
+| --- | --- | --- | ---: |
+| MMR | 1, 10, 20 | Microreactor | 6.2 |
+| SMR | 50, 100, 250, 500 | Small | 300 |
+| LWR | 1,000, 1,600 | Large | 1,000 |
+
+Use `src.atb.benchmarks()` to join a selected case to Stage 2 on `technology` and `max_unit_mwe`. For site-specific incentives start from `R&D`. The separate `R&D + TC` series already includes an ITC. Keep the ATB projection year independent of the energy community map year.
+
+The reference LCOE in USD/MWh equals `(CAPEX × FCR + fixed O&M) / (8.76 × CF) + variable O&M + fuel`. CAPEX already includes construction financing and the generic grid cost where reported. Stage 4 uses `capex_ex_grid_usd_kw` plus Stage 2 costs already in 2023 USD. The microreactor grid field is blank in the source and its CAPEX equals overnight cost plus construction financing. The CLI reports original ATB LCOE for comparison. It does not apply site costs or local tax credits.
+
+To rebuild the input, download the [versioned ATBe.parquet](https://oedi-data-lake.s3.amazonaws.com/ATB/electricity/parquet/2025/v2.0.0/ATBe.parquet) and run `python3 -m src.atb --import-parquet /path/to/ATBe.parquet`. The importer checks the capital cost components and reproduces reported LCOE for every case.
+
 ## Map Texas nuclear siting availability
 
 The [Texas siting raster](input_data/land_exclusion_data/tx_data/texas.tif) is based on data from L’Her, G. F., Kemp, R. S., Bazilian, M. D. & Deinert, M. R. (2024). [Potential for small and micro modular reactors to electrify developing regions](https://www.nature.com/articles/s41560-024-01512-y). *Nature Energy*, **9**, 725–734. [doi:10.1038/s41560-024-01512-y](https://doi.org/10.1038/s41560-024-01512-y).
