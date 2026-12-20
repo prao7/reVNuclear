@@ -41,7 +41,6 @@ def generate(path, output):
     total = sum(counts.values())
     if not total:
         raise ValueError("No valid cells in the supply raster")
-    constrained = {k for k in labels if "constraint" in labels[k]}
     unknown = sorted(set(counts) - labels.keys())
     output.mkdir(parents=True, exist_ok=True)
     with (output / "supply_availability.csv").open("w", newline="") as stream:
@@ -50,6 +49,15 @@ def generate(path, output):
         for k, n in counts.items():
             writer.writerow([k, labels.get(k, "Unclassified"), n, f"{100*n/total:.6f}"])
 
+    render_map(path, output / "supply_availability", grid, transform, crs, labels,
+               colors, counts, "Nuclear siting availability in Texas")
+    print(f"Saved map and cell counts to {output}. Unclassified codes: {unknown}")
+
+
+def render_map(path, destination, grid, transform, crs, labels, colors, counts, title):
+    total = sum(counts.values())
+    constrained = {k for k in labels if "constraint" in labels[k]}
+    unknown = sorted(set(counts) - labels.keys())
     # Project only the display grid. All statistics use the original pixels.
     projected, affine = reproject(
         grid.filled(), src_transform=transform, src_crs=crs, src_nodata=grid.fill_value,
@@ -71,7 +79,7 @@ def generate(path, output):
         fig.add_artist(Rectangle((x, y - .007), .025, .014, transform=fig.transFigure,
                                  facecolor=color, edgecolor="#88999c", linewidth=.25))
 
-    text(.045, .955, "Nuclear siting availability in Texas", 16, True)
+    text(.045, .955, title, 16, True)
     available = sum(counts.get(k, 0) for k in range(1, 10))
     text(.045, .921, f"{available:,} of {total:,} mapped cells ({available/total:.1%}) "
          "have a reactor-size classification.", 9, color=MUTED)
@@ -109,8 +117,7 @@ def generate(path, output):
          "CONUS Albers equal-area projection (EPSG 5070)", 7)
     with rc_context({"pdf.fonttype": 42}):
         for extension in ("pdf", "png"):
-            fig.savefig(output / f"supply_availability.{extension}", dpi=600)
-    print(f"Saved map and cell counts to {output}. Unclassified codes: {unknown}")
+            fig.savefig(destination.with_suffix(f".{extension}"), dpi=600)
 
 
 def main():
