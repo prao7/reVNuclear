@@ -103,7 +103,9 @@ def generate(path, output):
          "Each color indicates a siting class.", 7.5, color=MUTED)
     text(.045, .073, "Reactor ratings describe individual units. Summing them across cells "
          "would overstate buildable capacity.", 7.5, color=MUTED)
-    text(.045, .038, f"Source   {path.name}  ·  colormap_fig2.txt     /     "
+    text(.045, .046, "Source   L’Her et al. (2024), Nature Energy 9, 725–734  ·  "
+         "doi:10.1038/s41560-024-01512-y", 7)
+    text(.045, .029, f"Inputs   {path.name}  ·  colormap_fig2.txt     /     "
          "CONUS Albers equal-area projection (EPSG 5070)", 7)
     with rc_context({"pdf.fonttype": 42}):
         for extension in ("pdf", "png"):
