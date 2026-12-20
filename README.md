@@ -3,6 +3,8 @@ This is the public repository for creating supply curves for Nuclear Reactors. A
 
 ## Map Texas nuclear siting availability
 
+The [Texas siting raster](input_data/land_exclusion_data/tx_data/texas.tif) is based on data from L’Her, G. F., Kemp, R. S., Bazilian, M. D. & Deinert, M. R. (2024). [Potential for small and micro modular reactors to electrify developing regions](https://www.nature.com/articles/s41560-024-01512-y). *Nature Energy*, **9**, 725–734. [doi:10.1038/s41560-024-01512-y](https://doi.org/10.1038/s41560-024-01512-y).
+
 With the dependencies in `requirements.txt` installed, run from the repository root.
 
 ```sh
