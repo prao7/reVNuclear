@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 from rasterio.features import rasterize
 
-from .atb import benchmarks
+from .atb import FOLDER, benchmarks
 from .interconnection import POLICY, cost_inputs, price_connections
 from .itc_eligibility import annual_eligibility
 from .land_exclusions import read_legend
@@ -143,6 +143,33 @@ def evaluate(frame, lookup, eligible, source):
     frame["bonus_status"] = np.select([eligible.isna(), bonus], ["unresolved", "eligible"], default="standard")
 
 
+def reuse_case(tech, name):
+    rates = pd.read_csv(FOLDER / "atb_2025_c2n_table11.csv", index_col="technology")[name]
+    adjusted = tech.copy()
+    discount = adjusted.overnight_usd_kw * adjusted.technology.map(rates).fillna(0)
+    adjusted["capex_ex_grid_usd_kw"] -= discount
+    return cost_lookup(tech), cost_lookup(adjusted), rates
+
+
+def apply_reuse(frame, case, eligible, source):
+    """Reprice qualifying designs, keeping grid charges and credit geography fixed."""
+    baseline, reuse, rates = case
+    evaluate(frame, baseline, eligible, source)
+    match = frame.capacity_mwe.le(frame.retired_mw) & frame.technology.isin(rates.index)
+    frame["occ_reduction"] = frame.technology.map(rates).where(match, 0.)
+    frame["reference_capex_usd_kw"] = frame.capex_usd_kw
+    frame["reference_lcoe"] = frame.optimal_lcoe
+    frame["reference_credit"] = frame.preferred_credit
+    if match.any():
+        subset = frame.loc[match].copy()
+        evaluate(subset, reuse, eligible.loc[match], source)
+        for col in subset.columns:
+            if not subset[col].equals(frame[col].loc[match]):
+                frame.loc[match, col] = subset[col]
+    frame["occ_savings_usd_kw"] = frame.reference_capex_usd_kw - frame.capex_usd_kw
+    frame["savings_usd_mwh"] = frame.reference_lcoe - frame.optimal_lcoe
+
+
 def save_fleets(options, lookup, eligibility, source, path):
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -152,7 +179,7 @@ def save_fleets(options, lookup, eligibility, source, path):
         writer = None
         for fleet in options:
             result = fleet.copy()
-            evaluate(result, lookup, eligibility.loc[result.index], source)
+            apply_reuse(result, lookup, eligibility.loc[result.index], source)
             table = pa.Table.from_pandas(result, preserve_index=False)
             if writer is None:
                 writer = stack.enter_context(pq.ParquetWriter(path, table.schema, compression="zstd"))
@@ -164,7 +191,8 @@ def save_fleets(options, lookup, eligibility, source, path):
 
 def save_curve(result, path):
     ranked = result.sort_values(["optimal_lcoe", "cell_id"])
-    curve = ranked[["cell_id", "technology", "capacity_mwe", "preferred_credit", "optimal_lcoe"]].copy()
+    curve = ranked[["cell_id", "technology", "capacity_mwe", "preferred_credit", "optimal_lcoe",
+                    "capex_usd_kw", "occ_savings_usd_kw"]].copy()
     curve["cumulative_screened_mwe"] = curve.capacity_mwe.cumsum()
     curve.rename(columns={"optimal_lcoe": "optimal_2023_usd_mwh"}).to_csv(
         path, index=False, float_format="%.8f")
@@ -195,6 +223,10 @@ def generate(args):
     pixels, extent = display_grid(sites, grid, transform, crs, resolution=600)
     runs = {}
     if args.stage == 4:
+        from .c2n import inventory
+        # One project per cell. Multiple plant IDs cannot pool their interconnections.
+        retired = inventory(args.input).groupby("cell_id").retired_mw.max()
+        sites["retired_mw"] = sites.cell_id.map(retired).fillna(0.)
         names = ["Conservative", "Moderate", "Advanced"] if args.scenario == "all" else [args.scenario]
         for name in names:
             tech = benchmarks(args.projection_year, name, args.recovery_years,
@@ -205,7 +237,7 @@ def generate(args):
             (folder / "scenario.json").write_text(json.dumps(
                 dict(settings=dict(vars(args), scenario=name), reference=POLICY.to_dict(),
                      dollar_year=2023), default=str, indent=2) + "\n")
-            runs[name] = (folder, cost_lookup(tech))
+            runs[name] = (folder, reuse_case(tech, name))
         options = fleet_options(sites, tech, lines, rates, scenario, args)
         print(f"{len(sites):,} cells and {sum(map(len, options)):,} alternatives per case", flush=True)
     stats = []
@@ -218,7 +250,7 @@ def generate(args):
             result = annual.copy()
             result["unit_mwe"] = result["capacity_mwe"] = result.max_unit_mwe
             result["unit_count"] = 1
-            evaluate(result, lookup, result.energy_community_eligible, args.grid_cost_source)
+            apply_reuse(result, lookup, result.energy_community_eligible, args.grid_cost_source)
             result.to_parquet(folder / f"economics_{year}.parquet", index=False)
             save_curve(result, folder / f"supply_curve_{year}.csv")
             save_fleets(options, lookup, result.energy_community_eligible,

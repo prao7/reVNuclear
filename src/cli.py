@@ -23,6 +23,7 @@ def settings(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--supply-curve", action="store_true", required=True)
+    parser.add_argument("--c2n", action="store_true", help="Separate Stage 4 coal retirement screen")
     parser.add_argument("--config", type=Path, help="Edited copy of scenario_template.csv")
     parser.add_argument("--stage", type=int, choices=range(1, 5))
     parser.add_argument("--system", type=Path)
@@ -34,7 +35,12 @@ def main():
     args = parser.parse_args()
     try:
         c = settings(args.config or Path("scenario_template.csv"))
-        args.stage = args.stage or (int(c["stage"]) if args.config else 1)
+        args.stage = args.stage or (int(c["stage"]) if args.config else None)
+        if args.c2n:
+            if args.stage not in (None, 4):
+                raise ValueError("--c2n requires Stage 4")
+            args.stage = 4
+        args.stage = args.stage or 1
         if args.stage not in range(1, 5):
             raise ValueError("Expected stage 1–4")
         args.input = args.input or Path(c["raster"])
@@ -77,7 +83,12 @@ def main():
             ]:
                 if value not in options:
                     raise ValueError(f"Expected one of {options}, got {value}")
-            economic_run(args)
+            if args.c2n:
+                from .c2n import generate as coal_run
+                args.output = args.output / "c2n"
+                coal_run(args)
+            else:
+                economic_run(args)
     except (OSError, ValueError, KeyError) as error:
         parser.error(str(error))
 
