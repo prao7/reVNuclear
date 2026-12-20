@@ -1,0 +1,5 @@
+geopandas>=1.0
+pandas>=2.2
+matplotlib>=3.9
+pyarrow>=15
+rasterio>=1.3
