@@ -1,0 +1,852 @@
+fipstate_2020,fipscounty_2020,geoid_county_2020,State_Name,County_Name,eligible_vintage_1,eligible_vintage_2
+01,023,01023,Alabama,Choctaw County,YES,YES
+01,025,01025,Alabama,Clarke County,YES,YES
+01,035,01035,Alabama,Conecuh County,YES,YES
+01,047,01047,Alabama,Dallas County,YES,YES
+01,053,01053,Alabama,Escambia County,YES,YES
+01,063,01063,Alabama,Greene County,YES,NO
+01,091,01091,Alabama,Marengo County,YES,YES
+01,099,01099,Alabama,Monroe County,YES,YES
+01,105,01105,Alabama,Perry County,YES,YES
+01,119,01119,Alabama,Sumter County,YES,YES
+01,129,01129,Alabama,Washington County,YES,YES
+01,131,01131,Alabama,Wilcox County,YES,YES
+02,013,02013,Alaska,Aleutians East Borough,YES,YES
+02,016,02016,Alaska,Aleutians West Census Area,YES,YES
+02,020,02020,Alaska,Anchorage Municipality,YES,YES
+02,050,02050,Alaska,Bethel Census Area,YES,YES
+02,060,02060,Alaska,Bristol Bay Borough,YES,YES
+02,063,02063,Alaska,Chugach Census Area,YES,YES
+02,066,02066,Alaska,Copper River Census Area,YES,YES
+02,068,02068,Alaska,Denali Borough,YES,YES
+02,070,02070,Alaska,Dillingham Census Area,YES,YES
+02,100,02100,Alaska,Haines Borough,YES,YES
+02,105,02105,Alaska,Hoonah-Angoon Census Area,YES,YES
+02,110,02110,Alaska,Juneau City and Borough,YES,YES
+02,122,02122,Alaska,Kenai Peninsula Borough,YES,YES
+02,130,02130,Alaska,Ketchikan Gateway Borough,YES,YES
+02,150,02150,Alaska,Kodiak Island Borough,YES,YES
+02,158,02158,Alaska,Kusilvak Census Area,YES,YES
+02,164,02164,Alaska,Lake and Peninsula Borough,YES,YES
+02,170,02170,Alaska,Matanuska-Susitna Borough,YES,YES
+02,180,02180,Alaska,Nome Census Area,YES,YES
+02,185,02185,Alaska,North Slope Borough,YES,YES
+02,188,02188,Alaska,Northwest Arctic Borough,YES,YES
+02,195,02195,Alaska,Petersburg Borough,YES,YES
+02,198,02198,Alaska,Prince of Wales-Hyder Census Area,YES,YES
+02,220,02220,Alaska,Sitka City and Borough,YES,YES
+02,230,02230,Alaska,Skagway Municipality,YES,YES
+02,240,02240,Alaska,Southeast Fairbanks Census Area,YES,YES
+02,275,02275,Alaska,Wrangell City and Borough,YES,YES
+02,282,02282,Alaska,Yakutat City and Borough,YES,YES
+02,290,02290,Alaska,Yukon-Koyukuk Census Area,YES,YES
+04,001,04001,Arizona,Apache County,YES,YES
+04,003,04003,Arizona,Cochise County,YES,YES
+04,007,04007,Arizona,Gila County,YES,YES
+04,009,04009,Arizona,Graham County,YES,YES
+04,011,04011,Arizona,Greenlee County,YES,YES
+04,012,04012,Arizona,La Paz County,YES,YES
+04,015,04015,Arizona,Mohave County,YES,YES
+04,017,04017,Arizona,Navajo County,YES,YES
+04,023,04023,Arizona,Santa Cruz County,YES,YES
+05,001,05001,Arkansas,Arkansas County,YES,YES
+05,003,05003,Arkansas,Ashley County,YES,YES
+05,011,05011,Arkansas,Bradley County,YES,YES
+05,013,05013,Arkansas,Calhoun County,YES,YES
+05,017,05017,Arkansas,Chicot County,YES,YES
+05,021,05021,Arkansas,Clay County,YES,YES
+05,025,05025,Arkansas,Cleveland County,YES,YES
+05,027,05027,Arkansas,Columbia County,YES,YES
+05,037,05037,Arkansas,Cross County,YES,YES
+05,039,05039,Arkansas,Dallas County,YES,YES
+05,041,05041,Arkansas,Desha County,YES,YES
+05,043,05043,Arkansas,Drew County,YES,YES
+05,055,05055,Arkansas,Greene County,YES,YES
+05,057,05057,Arkansas,Hempstead County,YES,YES
+05,061,05061,Arkansas,Howard County,YES,YES
+05,069,05069,Arkansas,Jefferson County,YES,YES
+05,073,05073,Arkansas,Lafayette County,YES,YES
+05,075,05075,Arkansas,Lawrence County,YES,YES
+05,077,05077,Arkansas,Lee County,YES,YES
+05,079,05079,Arkansas,Lincoln County,YES,YES
+05,081,05081,Arkansas,Little River County,YES,YES
+05,091,05091,Arkansas,Miller County,YES,YES
+05,093,05093,Arkansas,Mississippi County,YES,YES
+05,095,05095,Arkansas,Monroe County,YES,YES
+05,099,05099,Arkansas,Nevada County,YES,YES
+05,103,05103,Arkansas,Ouachita County,YES,YES
+05,107,05107,Arkansas,Phillips County,YES,YES
+05,117,05117,Arkansas,Prairie County,YES,YES
+05,121,05121,Arkansas,Randolph County,YES,YES
+05,123,05123,Arkansas,St. Francis County,YES,YES
+05,133,05133,Arkansas,Sevier County,YES,YES
+05,139,05139,Arkansas,Union County,YES,YES
+06,001,06001,California,Alameda County,YES,YES
+06,003,06003,California,Alpine County,YES,YES
+06,005,06005,California,Amador County,YES,YES
+06,009,06009,California,Calaveras County,YES,YES
+06,011,06011,California,Colusa County,YES,YES
+06,013,06013,California,Contra Costa County,YES,YES
+06,021,06021,California,Glenn County,YES,YES
+06,027,06027,California,Inyo County,YES,YES
+06,029,06029,California,Kern County,YES,YES
+06,035,06035,California,Lassen County,YES,YES
+06,037,06037,California,Los Angeles County,YES,YES
+06,041,06041,California,Marin County,YES,YES
+06,043,06043,California,Mariposa County,YES,YES
+06,049,06049,California,Modoc County,YES,YES
+06,051,06051,California,Mono County,YES,YES
+06,057,06057,California,Nevada County,YES,YES
+06,059,06059,California,Orange County,YES,YES
+06,063,06063,California,Plumas County,YES,YES
+06,065,06065,California,Riverside County,YES,YES
+06,071,06071,California,San Bernardino County,YES,YES
+06,073,06073,California,San Diego County,YES,YES
+06,075,06075,California,San Francisco County,YES,YES
+06,079,06079,California,San Luis Obispo County,YES,YES
+06,081,06081,California,San Mateo County,YES,YES
+06,083,06083,California,Santa Barbara County,YES,YES
+06,091,06091,California,Sierra County,YES,YES
+06,093,06093,California,Siskiyou County,YES,YES
+06,095,06095,California,Solano County,YES,YES
+06,101,06101,California,Sutter County,YES,YES
+06,103,06103,California,Tehama County,YES,YES
+06,105,06105,California,Trinity County,YES,YES
+06,107,06107,California,Tulare County,YES,YES
+06,109,06109,California,Tuolumne County,YES,YES
+06,111,06111,California,Ventura County,YES,YES
+06,115,06115,California,Yuba County,YES,YES
+08,001,08001,Colorado,Adams County,YES,YES
+08,003,08003,Colorado,Alamosa County,YES,YES
+08,005,08005,Colorado,Arapahoe County,YES,YES
+08,007,08007,Colorado,Archuleta County,YES,YES
+08,009,08009,Colorado,Baca County,YES,YES
+08,011,08011,Colorado,Bent County,YES,YES
+08,013,08013,Colorado,Boulder County,YES,YES
+08,014,08014,Colorado,Broomfield County,YES,YES
+08,015,08015,Colorado,Chaffee County,YES,YES
+08,017,08017,Colorado,Cheyenne County,YES,YES
+08,019,08019,Colorado,Clear Creek County,YES,YES
+08,021,08021,Colorado,Conejos County,YES,YES
+08,023,08023,Colorado,Costilla County,YES,YES
+08,025,08025,Colorado,Crowley County,YES,YES
+08,027,08027,Colorado,Custer County,YES,YES
+08,029,08029,Colorado,Delta County,YES,YES
+08,031,08031,Colorado,Denver County,YES,YES
+08,033,08033,Colorado,Dolores County,YES,YES
+08,035,08035,Colorado,Douglas County,YES,YES
+08,039,08039,Colorado,Elbert County,YES,YES
+08,041,08041,Colorado,El Paso County,YES,YES
+08,043,08043,Colorado,Fremont County,YES,YES
+08,047,08047,Colorado,Gilpin County,YES,YES
+08,051,08051,Colorado,Gunnison County,YES,YES
+08,053,08053,Colorado,Hinsdale County,YES,YES
+08,055,08055,Colorado,Huerfano County,YES,YES
+08,059,08059,Colorado,Jefferson County,YES,YES
+08,061,08061,Colorado,Kiowa County,YES,YES
+08,063,08063,Colorado,Kit Carson County,YES,YES
+08,067,08067,Colorado,La Plata County,YES,YES
+08,069,08069,Colorado,Larimer County,YES,YES
+08,071,08071,Colorado,Las Animas County,YES,YES
+08,073,08073,Colorado,Lincoln County,YES,YES
+08,075,08075,Colorado,Logan County,YES,YES
+08,077,08077,Colorado,Mesa County,YES,YES
+08,079,08079,Colorado,Mineral County,YES,YES
+08,083,08083,Colorado,Montezuma County,YES,YES
+08,085,08085,Colorado,Montrose County,YES,YES
+08,087,08087,Colorado,Morgan County,YES,YES
+08,089,08089,Colorado,Otero County,YES,YES
+08,091,08091,Colorado,Ouray County,YES,YES
+08,093,08093,Colorado,Park County,YES,YES
+08,095,08095,Colorado,Phillips County,YES,YES
+08,099,08099,Colorado,Prowers County,YES,YES
+08,105,08105,Colorado,Rio Grande County,YES,YES
+08,109,08109,Colorado,Saguache County,YES,YES
+08,111,08111,Colorado,San Juan County,YES,YES
+08,113,08113,Colorado,San Miguel County,YES,YES
+08,115,08115,Colorado,Sedgwick County,YES,YES
+08,119,08119,Colorado,Teller County,YES,YES
+08,121,08121,Colorado,Washington County,YES,YES
+08,123,08123,Colorado,Weld County,YES,YES
+08,125,08125,Colorado,Yuma County,YES,YES
+09,015,09015,Connecticut,Windham County,YES,NO
+16,003,16003,Idaho,Adams County,YES,YES
+16,009,16009,Idaho,Benewah County,YES,YES
+16,017,16017,Idaho,Bonner County,YES,YES
+16,021,16021,Idaho,Boundary County,YES,YES
+16,035,16035,Idaho,Clearwater County,YES,YES
+16,039,16039,Idaho,Elmore County,YES,YES
+16,049,16049,Idaho,Idaho County,YES,YES
+16,055,16055,Idaho,Kootenai County,YES,YES
+16,057,16057,Idaho,Latah County,YES,YES
+16,061,16061,Idaho,Lewis County,YES,YES
+16,075,16075,Idaho,Payette County,YES,YES
+16,079,16079,Idaho,Shoshone County,YES,YES
+16,085,16085,Idaho,Valley County,YES,YES
+16,087,16087,Idaho,Washington County,YES,YES
+17,001,17001,Illinois,Adams County,YES,YES
+17,009,17009,Illinois,Brown County,YES,YES
+17,011,17011,Illinois,Bureau County,YES,YES
+17,015,17015,Illinois,Carroll County,YES,YES
+17,017,17017,Illinois,Cass County,YES,YES
+17,021,17021,Illinois,Christian County,YES,YES
+17,023,17023,Illinois,Clark County,YES,YES
+17,025,17025,Illinois,Clay County,YES,YES
+17,029,17029,Illinois,Coles County,YES,YES
+17,031,17031,Illinois,Cook County,YES,YES
+17,033,17033,Illinois,Crawford County,YES,YES
+17,035,17035,Illinois,Cumberland County,YES,YES
+17,037,17037,Illinois,DeKalb County,YES,YES
+17,039,17039,Illinois,De Witt County,NO,YES
+17,041,17041,Illinois,Douglas County,YES,YES
+17,043,17043,Illinois,DuPage County,YES,YES
+17,045,17045,Illinois,Edgar County,YES,YES
+17,047,17047,Illinois,Edwards County,YES,YES
+17,049,17049,Illinois,Effingham County,YES,YES
+17,051,17051,Illinois,Fayette County,YES,YES
+17,055,17055,Illinois,Franklin County,YES,YES
+17,057,17057,Illinois,Fulton County,YES,YES
+17,059,17059,Illinois,Gallatin County,YES,YES
+17,061,17061,Illinois,Greene County,YES,YES
+17,063,17063,Illinois,Grundy County,YES,YES
+17,065,17065,Illinois,Hamilton County,YES,YES
+17,067,17067,Illinois,Hancock County,YES,YES
+17,069,17069,Illinois,Hardin County,YES,YES
+17,071,17071,Illinois,Henderson County,YES,YES
+17,075,17075,Illinois,Iroquois County,YES,YES
+17,077,17077,Illinois,Jackson County,YES,YES
+17,079,17079,Illinois,Jasper County,YES,YES
+17,081,17081,Illinois,Jefferson County,YES,YES
+17,085,17085,Illinois,Jo Daviess County,YES,YES
+17,087,17087,Illinois,Johnson County,YES,YES
+17,089,17089,Illinois,Kane County,YES,YES
+17,091,17091,Illinois,Kankakee County,YES,YES
+17,093,17093,Illinois,Kendall County,YES,YES
+17,095,17095,Illinois,Knox County,YES,YES
+17,097,17097,Illinois,Lake County,YES,YES
+17,099,17099,Illinois,LaSalle County,YES,YES
+17,101,17101,Illinois,Lawrence County,YES,YES
+17,103,17103,Illinois,Lee County,YES,YES
+17,105,17105,Illinois,Livingston County,YES,YES
+17,107,17107,Illinois,Logan County,YES,YES
+17,109,17109,Illinois,McDonough County,YES,YES
+17,111,17111,Illinois,McHenry County,YES,YES
+17,115,17115,Illinois,Macon County,YES,YES
+17,121,17121,Illinois,Marion County,YES,YES
+17,125,17125,Illinois,Mason County,YES,YES
+17,127,17127,Illinois,Massac County,YES,YES
+17,129,17129,Illinois,Menard County,YES,YES
+17,135,17135,Illinois,Montgomery County,YES,YES
+17,137,17137,Illinois,Morgan County,YES,YES
+17,139,17139,Illinois,Moultrie County,YES,YES
+17,141,17141,Illinois,Ogle County,YES,YES
+17,145,17145,Illinois,Perry County,YES,YES
+17,149,17149,Illinois,Pike County,YES,YES
+17,151,17151,Illinois,Pope County,YES,YES
+17,153,17153,Illinois,Pulaski County,YES,YES
+17,155,17155,Illinois,Putnam County,YES,YES
+17,157,17157,Illinois,Randolph County,YES,YES
+17,159,17159,Illinois,Richland County,YES,YES
+17,165,17165,Illinois,Saline County,YES,YES
+17,167,17167,Illinois,Sangamon County,YES,YES
+17,169,17169,Illinois,Schuyler County,YES,YES
+17,171,17171,Illinois,Scott County,YES,YES
+17,173,17173,Illinois,Shelby County,YES,YES
+17,177,17177,Illinois,Stephenson County,YES,YES
+17,181,17181,Illinois,Union County,YES,YES
+17,183,17183,Illinois,Vermilion County,YES,YES
+17,185,17185,Illinois,Wabash County,YES,YES
+17,187,17187,Illinois,Warren County,YES,YES
+17,189,17189,Illinois,Washington County,YES,YES
+17,191,17191,Illinois,Wayne County,YES,YES
+17,193,17193,Illinois,White County,YES,YES
+17,195,17195,Illinois,Whiteside County,YES,YES
+17,197,17197,Illinois,Will County,YES,YES
+17,199,17199,Illinois,Williamson County,YES,YES
+18,009,18009,Indiana,Blackford County,YES,YES
+18,021,18021,Indiana,Clay County,YES,YES
+18,023,18023,Indiana,Clinton County,YES,YES
+18,031,18031,Indiana,Decatur County,YES,YES
+18,041,18041,Indiana,Fayette County,YES,YES
+18,045,18045,Indiana,Fountain County,YES,YES
+18,047,18047,Indiana,Franklin County,YES,NO
+18,053,18053,Indiana,Grant County,YES,YES
+18,065,18065,Indiana,Henry County,YES,YES
+18,073,18073,Indiana,Jasper County,YES,YES
+18,075,18075,Indiana,Jay County,YES,YES
+18,089,18089,Indiana,Lake County,YES,YES
+18,107,18107,Indiana,Montgomery County,YES,YES
+18,111,18111,Indiana,Newton County,YES,YES
+18,121,18121,Indiana,Parke County,YES,YES
+18,127,18127,Indiana,Porter County,YES,YES
+18,129,18129,Indiana,Posey County,YES,NO
+18,133,18133,Indiana,Putnam County,NO,YES
+18,135,18135,Indiana,Randolph County,YES,YES
+18,139,18139,Indiana,Rush County,YES,YES
+18,153,18153,Indiana,Sullivan County,YES,YES
+18,159,18159,Indiana,Tipton County,YES,NO
+18,161,18161,Indiana,Union County,NO,YES
+18,163,18163,Indiana,Vanderburgh County,YES,NO
+18,165,18165,Indiana,Vermillion County,YES,YES
+18,167,18167,Indiana,Vigo County,YES,YES
+18,171,18171,Indiana,Warren County,YES,NO
+18,173,18173,Indiana,Warrick County,YES,NO
+18,177,18177,Indiana,Wayne County,YES,YES
+21,001,21001,Kentucky,Adair County,YES,YES
+21,003,21003,Kentucky,Allen County,YES,YES
+21,005,21005,Kentucky,Anderson County,YES,YES
+21,007,21007,Kentucky,Ballard County,YES,YES
+21,009,21009,Kentucky,Barren County,YES,YES
+21,011,21011,Kentucky,Bath County,YES,YES
+21,013,21013,Kentucky,Bell County,YES,YES
+21,017,21017,Kentucky,Bourbon County,YES,YES
+21,019,21019,Kentucky,Boyd County,YES,YES
+21,021,21021,Kentucky,Boyle County,YES,YES
+21,025,21025,Kentucky,Breathitt County,YES,YES
+21,027,21027,Kentucky,Breckinridge County,YES,YES
+21,031,21031,Kentucky,Butler County,YES,YES
+21,033,21033,Kentucky,Caldwell County,YES,YES
+21,035,21035,Kentucky,Calloway County,YES,YES
+21,039,21039,Kentucky,Carlisle County,YES,YES
+21,041,21041,Kentucky,Carroll County,YES,YES
+21,043,21043,Kentucky,Carter County,YES,YES
+21,045,21045,Kentucky,Casey County,YES,YES
+21,049,21049,Kentucky,Clark County,YES,YES
+21,051,21051,Kentucky,Clay County,YES,YES
+21,053,21053,Kentucky,Clinton County,YES,YES
+21,055,21055,Kentucky,Crittenden County,YES,YES
+21,057,21057,Kentucky,Cumberland County,YES,YES
+21,059,21059,Kentucky,Daviess County,YES,YES
+21,061,21061,Kentucky,Edmonson County,YES,YES
+21,063,21063,Kentucky,Elliott County,YES,YES
+21,065,21065,Kentucky,Estill County,YES,YES
+21,067,21067,Kentucky,Fayette County,YES,YES
+21,069,21069,Kentucky,Fleming County,YES,YES
+21,071,21071,Kentucky,Floyd County,YES,YES
+21,073,21073,Kentucky,Franklin County,YES,YES
+21,075,21075,Kentucky,Fulton County,YES,YES
+21,079,21079,Kentucky,Garrard County,YES,YES
+21,083,21083,Kentucky,Graves County,YES,YES
+21,085,21085,Kentucky,Grayson County,YES,YES
+21,087,21087,Kentucky,Green County,YES,YES
+21,089,21089,Kentucky,Greenup County,YES,YES
+21,091,21091,Kentucky,Hancock County,YES,YES
+21,093,21093,Kentucky,Hardin County,YES,NO
+21,095,21095,Kentucky,Harlan County,YES,YES
+21,097,21097,Kentucky,Harrison County,YES,YES
+21,099,21099,Kentucky,Hart County,YES,YES
+21,101,21101,Kentucky,Henderson County,YES,YES
+21,105,21105,Kentucky,Hickman County,YES,YES
+21,107,21107,Kentucky,Hopkins County,YES,YES
+21,109,21109,Kentucky,Jackson County,YES,YES
+21,113,21113,Kentucky,Jessamine County,YES,YES
+21,115,21115,Kentucky,Johnson County,YES,YES
+21,119,21119,Kentucky,Knott County,YES,YES
+21,121,21121,Kentucky,Knox County,YES,YES
+21,123,21123,Kentucky,Larue County,YES,NO
+21,125,21125,Kentucky,Laurel County,YES,YES
+21,127,21127,Kentucky,Lawrence County,YES,YES
+21,129,21129,Kentucky,Lee County,YES,YES
+21,131,21131,Kentucky,Leslie County,YES,YES
+21,133,21133,Kentucky,Letcher County,YES,YES
+21,135,21135,Kentucky,Lewis County,YES,YES
+21,137,21137,Kentucky,Lincoln County,YES,YES
+21,139,21139,Kentucky,Livingston County,YES,YES
+21,141,21141,Kentucky,Logan County,YES,YES
+21,143,21143,Kentucky,Lyon County,YES,YES
+21,145,21145,Kentucky,McCracken County,YES,YES
+21,147,21147,Kentucky,McCreary County,YES,YES
+21,149,21149,Kentucky,McLean County,YES,YES
+21,151,21151,Kentucky,Madison County,YES,YES
+21,153,21153,Kentucky,Magoffin County,YES,YES
+21,155,21155,Kentucky,Marion County,YES,YES
+21,157,21157,Kentucky,Marshall County,YES,YES
+21,159,21159,Kentucky,Martin County,YES,YES
+21,161,21161,Kentucky,Mason County,YES,YES
+21,163,21163,Kentucky,Meade County,YES,NO
+21,165,21165,Kentucky,Menifee County,YES,YES
+21,167,21167,Kentucky,Mercer County,YES,YES
+21,169,21169,Kentucky,Metcalfe County,YES,YES
+21,171,21171,Kentucky,Monroe County,YES,YES
+21,173,21173,Kentucky,Montgomery County,YES,YES
+21,175,21175,Kentucky,Morgan County,YES,YES
+21,177,21177,Kentucky,Muhlenberg County,YES,YES
+21,179,21179,Kentucky,Nelson County,YES,NO
+21,181,21181,Kentucky,Nicholas County,YES,YES
+21,183,21183,Kentucky,Ohio County,YES,YES
+21,187,21187,Kentucky,Owen County,YES,YES
+21,189,21189,Kentucky,Owsley County,YES,YES
+21,193,21193,Kentucky,Perry County,YES,YES
+21,195,21195,Kentucky,Pike County,YES,YES
+21,197,21197,Kentucky,Powell County,YES,YES
+21,199,21199,Kentucky,Pulaski County,YES,YES
+21,201,21201,Kentucky,Robertson County,YES,YES
+21,203,21203,Kentucky,Rockcastle County,YES,YES
+21,205,21205,Kentucky,Rowan County,YES,YES
+21,207,21207,Kentucky,Russell County,YES,YES
+21,209,21209,Kentucky,Scott County,YES,YES
+21,213,21213,Kentucky,Simpson County,YES,YES
+21,217,21217,Kentucky,Taylor County,YES,YES
+21,219,21219,Kentucky,Todd County,YES,YES
+21,223,21223,Kentucky,Trimble County,NO,YES
+21,225,21225,Kentucky,Union County,YES,YES
+21,227,21227,Kentucky,Warren County,YES,YES
+21,229,21229,Kentucky,Washington County,YES,YES
+21,231,21231,Kentucky,Wayne County,YES,YES
+21,233,21233,Kentucky,Webster County,YES,YES
+21,235,21235,Kentucky,Whitley County,YES,YES
+21,237,21237,Kentucky,Wolfe County,YES,YES
+21,239,21239,Kentucky,Woodford County,YES,YES
+22,003,22003,Louisiana,Allen Parish,YES,YES
+22,005,22005,Louisiana,Ascension Parish,YES,YES
+22,007,22007,Louisiana,Assumption Parish,YES,YES
+22,009,22009,Louisiana,Avoyelles Parish,YES,YES
+22,011,22011,Louisiana,Beauregard Parish,YES,YES
+22,013,22013,Louisiana,Bienville Parish,YES,YES
+22,015,22015,Louisiana,Bossier Parish,YES,YES
+22,017,22017,Louisiana,Caddo Parish,YES,YES
+22,019,22019,Louisiana,Calcasieu Parish,YES,YES
+22,021,22021,Louisiana,Caldwell Parish,YES,YES
+22,023,22023,Louisiana,Cameron Parish,YES,YES
+22,025,22025,Louisiana,Catahoula Parish,YES,YES
+22,027,22027,Louisiana,Claiborne Parish,YES,YES
+22,029,22029,Louisiana,Concordia Parish,YES,YES
+22,031,22031,Louisiana,De Soto Parish,YES,YES
+22,033,22033,Louisiana,East Baton Rouge Parish,YES,YES
+22,035,22035,Louisiana,East Carroll Parish,YES,YES
+22,037,22037,Louisiana,East Feliciana Parish,YES,YES
+22,039,22039,Louisiana,Evangeline Parish,YES,YES
+22,041,22041,Louisiana,Franklin Parish,YES,YES
+22,043,22043,Louisiana,Grant Parish,YES,YES
+22,045,22045,Louisiana,Iberia Parish,NO,YES
+22,047,22047,Louisiana,Iberville Parish,YES,YES
+22,049,22049,Louisiana,Jackson Parish,YES,YES
+22,051,22051,Louisiana,Jefferson Parish,YES,YES
+22,053,22053,Louisiana,Jefferson Davis Parish,YES,YES
+22,059,22059,Louisiana,LaSalle Parish,YES,YES
+22,061,22061,Louisiana,Lincoln Parish,YES,YES
+22,063,22063,Louisiana,Livingston Parish,YES,YES
+22,065,22065,Louisiana,Madison Parish,YES,YES
+22,067,22067,Louisiana,Morehouse Parish,YES,YES
+22,069,22069,Louisiana,Natchitoches Parish,YES,YES
+22,071,22071,Louisiana,Orleans Parish,YES,YES
+22,073,22073,Louisiana,Ouachita Parish,YES,YES
+22,075,22075,Louisiana,Plaquemines Parish,YES,YES
+22,077,22077,Louisiana,Pointe Coupee Parish,YES,YES
+22,079,22079,Louisiana,Rapides Parish,YES,YES
+22,081,22081,Louisiana,Red River Parish,YES,YES
+22,083,22083,Louisiana,Richland Parish,YES,YES
+22,085,22085,Louisiana,Sabine Parish,YES,YES
+22,087,22087,Louisiana,St. Bernard Parish,YES,YES
+22,089,22089,Louisiana,St. Charles Parish,YES,YES
+22,091,22091,Louisiana,St. Helena Parish,YES,YES
+22,093,22093,Louisiana,St. James Parish,YES,YES
+22,095,22095,Louisiana,St. John the Baptist Parish,YES,YES
+22,097,22097,Louisiana,St. Landry Parish,YES,YES
+22,101,22101,Louisiana,St. Mary Parish,YES,YES
+22,103,22103,Louisiana,St. Tammany Parish,YES,NO
+22,105,22105,Louisiana,Tangipahoa Parish,YES,YES
+22,107,22107,Louisiana,Tensas Parish,YES,YES
+22,111,22111,Louisiana,Union Parish,YES,YES
+22,115,22115,Louisiana,Vernon Parish,YES,YES
+22,117,22117,Louisiana,Washington Parish,YES,YES
+22,119,22119,Louisiana,Webster Parish,YES,YES
+22,121,22121,Louisiana,West Baton Rouge Parish,YES,YES
+22,123,22123,Louisiana,West Carroll Parish,YES,YES
+22,125,22125,Louisiana,West Feliciana Parish,YES,YES
+22,127,22127,Louisiana,Winn Parish,YES,YES
+24,001,24001,Maryland,Allegany County,YES,NO
+25,001,25001,Massachusetts,Barnstable County,YES,YES
+25,003,25003,Massachusetts,Berkshire County,YES,YES
+25,007,25007,Massachusetts,Dukes County,YES,YES
+25,011,25011,Massachusetts,Franklin County,YES,YES
+25,013,25013,Massachusetts,Hampden County,NO,YES
+25,019,25019,Massachusetts,Nantucket County,YES,YES
+25,027,25027,Massachusetts,Worcester County,YES,YES
+26,001,26001,Michigan,Alcona County,YES,YES
+26,003,26003,Michigan,Alger County,YES,YES
+26,005,26005,Michigan,Allegan County,YES,NO
+26,007,26007,Michigan,Alpena County,YES,YES
+26,009,26009,Michigan,Antrim County,YES,YES
+26,011,26011,Michigan,Arenac County,YES,YES
+26,013,26013,Michigan,Baraga County,YES,YES
+26,017,26017,Michigan,Bay County,YES,YES
+26,019,26019,Michigan,Benzie County,YES,YES
+26,023,26023,Michigan,Branch County,YES,NO
+26,025,26025,Michigan,Calhoun County,YES,YES
+26,029,26029,Michigan,Charlevoix County,YES,YES
+26,031,26031,Michigan,Cheboygan County,YES,YES
+26,033,26033,Michigan,Chippewa County,YES,YES
+26,035,26035,Michigan,Clare County,YES,YES
+26,039,26039,Michigan,Crawford County,YES,YES
+26,041,26041,Michigan,Delta County,YES,YES
+26,043,26043,Michigan,Dickinson County,YES,YES
+26,047,26047,Michigan,Emmet County,YES,YES
+26,051,26051,Michigan,Gladwin County,YES,YES
+26,053,26053,Michigan,Gogebic County,YES,YES
+26,055,26055,Michigan,Grand Traverse County,YES,YES
+26,057,26057,Michigan,Gratiot County,YES,YES
+26,059,26059,Michigan,Hillsdale County,YES,NO
+26,061,26061,Michigan,Houghton County,YES,YES
+26,063,26063,Michigan,Huron County,YES,YES
+26,067,26067,Michigan,Ionia County,YES,NO
+26,069,26069,Michigan,Iosco County,YES,YES
+26,071,26071,Michigan,Iron County,YES,YES
+26,073,26073,Michigan,Isabella County,YES,YES
+26,079,26079,Michigan,Kalkaska County,YES,YES
+26,083,26083,Michigan,Keweenaw County,YES,YES
+26,085,26085,Michigan,Lake County,YES,YES
+26,087,26087,Michigan,Lapeer County,YES,YES
+26,089,26089,Michigan,Leelanau County,YES,YES
+26,091,26091,Michigan,Lenawee County,YES,NO
+26,093,26093,Michigan,Livingston County,YES,YES
+26,095,26095,Michigan,Luce County,YES,YES
+26,097,26097,Michigan,Mackinac County,YES,YES
+26,099,26099,Michigan,Macomb County,YES,YES
+26,101,26101,Michigan,Manistee County,YES,YES
+26,103,26103,Michigan,Marquette County,YES,YES
+26,105,26105,Michigan,Mason County,YES,YES
+26,107,26107,Michigan,Mecosta County,YES,YES
+26,109,26109,Michigan,Menominee County,YES,YES
+26,113,26113,Michigan,Missaukee County,YES,YES
+26,115,26115,Michigan,Monroe County,YES,YES
+26,119,26119,Michigan,Montmorency County,YES,YES
+26,123,26123,Michigan,Newaygo County,YES,YES
+26,125,26125,Michigan,Oakland County,YES,YES
+26,127,26127,Michigan,Oceana County,YES,YES
+26,129,26129,Michigan,Ogemaw County,YES,YES
+26,131,26131,Michigan,Ontonagon County,YES,YES
+26,133,26133,Michigan,Osceola County,YES,YES
+26,135,26135,Michigan,Oscoda County,YES,YES
+26,137,26137,Michigan,Otsego County,YES,YES
+26,141,26141,Michigan,Presque Isle County,YES,YES
+26,143,26143,Michigan,Roscommon County,YES,YES
+26,145,26145,Michigan,Saginaw County,YES,YES
+26,147,26147,Michigan,St. Clair County,YES,YES
+26,149,26149,Michigan,St. Joseph County,YES,NO
+26,151,26151,Michigan,Sanilac County,YES,YES
+26,153,26153,Michigan,Schoolcraft County,YES,YES
+26,155,26155,Michigan,Shiawassee County,YES,YES
+26,157,26157,Michigan,Tuscola County,YES,YES
+26,163,26163,Michigan,Wayne County,YES,YES
+26,165,26165,Michigan,Wexford County,YES,YES
+28,001,28001,Mississippi,Adams County,YES,YES
+28,005,28005,Mississippi,Amite County,YES,YES
+28,007,28007,Mississippi,Attala County,NO,YES
+28,011,28011,Mississippi,Bolivar County,YES,YES
+28,015,28015,Mississippi,Carroll County,YES,YES
+28,021,28021,Mississippi,Claiborne County,YES,YES
+28,027,28027,Mississippi,Coahoma County,YES,YES
+28,037,28037,Mississippi,Franklin County,YES,YES
+28,043,28043,Mississippi,Grenada County,YES,YES
+28,051,28051,Mississippi,Holmes County,YES,NO
+28,053,28053,Mississippi,Humphreys County,YES,YES
+28,055,28055,Mississippi,Issaquena County,YES,YES
+28,063,28063,Mississippi,Jefferson County,YES,YES
+28,065,28065,Mississippi,Jefferson Davis County,NO,YES
+28,077,28077,Mississippi,Lawrence County,YES,YES
+28,079,28079,Mississippi,Leake County,NO,YES
+28,083,28083,Mississippi,Leflore County,YES,YES
+28,085,28085,Mississippi,Lincoln County,YES,YES
+28,091,28091,Mississippi,Marion County,NO,YES
+28,097,28097,Mississippi,Montgomery County,YES,YES
+28,107,28107,Mississippi,Panola County,YES,YES
+28,113,28113,Mississippi,Pike County,YES,YES
+28,119,28119,Mississippi,Quitman County,YES,YES
+28,125,28125,Mississippi,Sharkey County,YES,YES
+28,133,28133,Mississippi,Sunflower County,YES,YES
+28,135,28135,Mississippi,Tallahatchie County,YES,YES
+28,147,28147,Mississippi,Walthall County,YES,YES
+28,149,28149,Mississippi,Warren County,YES,YES
+28,151,28151,Mississippi,Washington County,YES,YES
+28,157,28157,Mississippi,Wilkinson County,YES,YES
+28,161,28161,Mississippi,Yalobusha County,YES,YES
+29,009,29009,Missouri,Barry County,YES,YES
+29,011,29011,Missouri,Barton County,YES,YES
+29,039,29039,Missouri,Cedar County,YES,YES
+29,057,29057,Missouri,Dade County,YES,YES
+29,109,29109,Missouri,Lawrence County,YES,YES
+29,119,29119,Missouri,McDonald County,NO,YES
+29,209,29209,Missouri,Stone County,YES,YES
+29,213,29213,Missouri,Taney County,YES,YES
+29,217,29217,Missouri,Vernon County,YES,YES
+32,001,32001,Nevada,Churchill County,YES,YES
+32,003,32003,Nevada,Clark County,YES,YES
+32,005,32005,Nevada,Douglas County,YES,YES
+32,007,32007,Nevada,Elko County,YES,YES
+32,009,32009,Nevada,Esmeralda County,YES,YES
+32,011,32011,Nevada,Eureka County,YES,YES
+32,013,32013,Nevada,Humboldt County,YES,YES
+32,015,32015,Nevada,Lander County,YES,YES
+32,017,32017,Nevada,Lincoln County,YES,YES
+32,019,32019,Nevada,Lyon County,YES,NO
+32,021,32021,Nevada,Mineral County,YES,YES
+32,023,32023,Nevada,Nye County,YES,YES
+32,027,32027,Nevada,Pershing County,YES,YES
+32,033,32033,Nevada,White Pine County,YES,YES
+32,510,32510,Nevada,Carson City,YES,YES
+34,001,34001,New Jersey,Atlantic County,YES,YES
+34,009,34009,New Jersey,Cape May County,NO,YES
+35,003,35003,New Mexico,Catron County,YES,YES
+35,005,35005,New Mexico,Chaves County,YES,YES
+35,006,35006,New Mexico,Cibola County,YES,YES
+35,007,35007,New Mexico,Colfax County,YES,YES
+35,009,35009,New Mexico,Curry County,YES,YES
+35,011,35011,New Mexico,De Baca County,YES,YES
+35,015,35015,New Mexico,Eddy County,YES,YES
+35,017,35017,New Mexico,Grant County,YES,YES
+35,019,35019,New Mexico,Guadalupe County,YES,YES
+35,021,35021,New Mexico,Harding County,YES,YES
+35,023,35023,New Mexico,Hidalgo County,YES,YES
+35,025,35025,New Mexico,Lea County,YES,YES
+35,027,35027,New Mexico,Lincoln County,YES,YES
+35,028,35028,New Mexico,Los Alamos County,YES,YES
+35,029,35029,New Mexico,Luna County,YES,YES
+35,031,35031,New Mexico,McKinley County,YES,YES
+35,033,35033,New Mexico,Mora County,YES,YES
+35,035,35035,New Mexico,Otero County,YES,YES
+35,037,35037,New Mexico,Quay County,YES,YES
+35,039,35039,New Mexico,Rio Arriba County,YES,YES
+35,041,35041,New Mexico,Roosevelt County,YES,YES
+35,045,35045,New Mexico,San Juan County,YES,YES
+35,047,35047,New Mexico,San Miguel County,YES,YES
+35,051,35051,New Mexico,Sierra County,YES,YES
+35,053,35053,New Mexico,Socorro County,YES,YES
+35,055,35055,New Mexico,Taos County,YES,YES
+35,059,35059,New Mexico,Union County,YES,YES
+37,065,37065,North Carolina,Edgecombe County,YES,YES
+37,127,37127,North Carolina,Nash County,YES,YES
+39,001,39001,Ohio,Adams County,YES,YES
+39,003,39003,Ohio,Allen County,YES,YES
+39,005,39005,Ohio,Ashland County,YES,YES
+39,007,39007,Ohio,Ashtabula County,YES,NO
+39,009,39009,Ohio,Athens County,YES,YES
+39,013,39013,Ohio,Belmont County,YES,YES
+39,019,39019,Ohio,Carroll County,YES,YES
+39,027,39027,Ohio,Clinton County,YES,YES
+39,029,39029,Ohio,Columbiana County,YES,YES
+39,031,39031,Ohio,Coshocton County,YES,YES
+39,033,39033,Ohio,Crawford County,YES,YES
+39,043,39043,Ohio,Erie County,YES,NO
+39,047,39047,Ohio,Fayette County,YES,YES
+39,051,39051,Ohio,Fulton County,YES,YES
+39,053,39053,Ohio,Gallia County,YES,YES
+39,059,39059,Ohio,Guernsey County,YES,YES
+39,067,39067,Ohio,Harrison County,YES,YES
+39,071,39071,Ohio,Highland County,YES,YES
+39,075,39075,Ohio,Holmes County,YES,YES
+39,077,39077,Ohio,Huron County,YES,YES
+39,079,39079,Ohio,Jackson County,YES,YES
+39,081,39081,Ohio,Jefferson County,YES,YES
+39,083,39083,Ohio,Knox County,YES,YES
+39,087,39087,Ohio,Lawrence County,YES,YES
+39,095,39095,Ohio,Lucas County,YES,YES
+39,099,39099,Ohio,Mahoning County,YES,YES
+39,101,39101,Ohio,Marion County,YES,YES
+39,105,39105,Ohio,Meigs County,YES,YES
+39,111,39111,Ohio,Monroe County,YES,YES
+39,115,39115,Ohio,Morgan County,YES,YES
+39,119,39119,Ohio,Muskingum County,YES,YES
+39,121,39121,Ohio,Noble County,YES,YES
+39,123,39123,Ohio,Ottawa County,YES,NO
+39,131,39131,Ohio,Pike County,YES,YES
+39,133,39133,Ohio,Portage County,YES,YES
+39,139,39139,Ohio,Richland County,YES,YES
+39,141,39141,Ohio,Ross County,YES,YES
+39,143,39143,Ohio,Sandusky County,YES,YES
+39,145,39145,Ohio,Scioto County,YES,YES
+39,147,39147,Ohio,Seneca County,YES,YES
+39,151,39151,Ohio,Stark County,YES,YES
+39,153,39153,Ohio,Summit County,YES,YES
+39,155,39155,Ohio,Trumbull County,YES,YES
+39,157,39157,Ohio,Tuscarawas County,YES,YES
+39,163,39163,Ohio,Vinton County,YES,YES
+39,167,39167,Ohio,Washington County,YES,YES
+39,169,39169,Ohio,Wayne County,YES,YES
+39,173,39173,Ohio,Wood County,YES,YES
+39,175,39175,Ohio,Wyandot County,YES,YES
+41,029,41029,Oregon,Jackson County,YES,YES
+42,009,42009,Pennsylvania,Bedford County,NO,YES
+42,015,42015,Pennsylvania,Bradford County,NO,YES
+42,021,42021,Pennsylvania,Cambria County,YES,YES
+42,031,42031,Pennsylvania,Clarion County,YES,NO
+42,039,42039,Pennsylvania,Crawford County,YES,NO
+42,053,42053,Pennsylvania,Forest County,YES,NO
+42,057,42057,Pennsylvania,Fulton County,NO,YES
+42,059,42059,Pennsylvania,Greene County,YES,YES
+42,061,42061,Pennsylvania,Huntingdon County,NO,YES
+42,063,42063,Pennsylvania,Indiana County,YES,YES
+42,069,42069,Pennsylvania,Lackawanna County,YES,YES
+42,073,42073,Pennsylvania,Lawrence County,YES,NO
+42,079,42079,Pennsylvania,Luzerne County,YES,YES
+42,085,42085,Pennsylvania,Mercer County,YES,YES
+42,089,42089,Pennsylvania,Monroe County,NO,YES
+42,103,42103,Pennsylvania,Pike County,NO,YES
+42,111,42111,Pennsylvania,Somerset County,NO,YES
+42,113,42113,Pennsylvania,Sullivan County,NO,YES
+42,115,42115,Pennsylvania,Susquehanna County,NO,YES
+42,117,42117,Pennsylvania,Tioga County,NO,YES
+42,121,42121,Pennsylvania,Venango County,YES,NO
+42,123,42123,Pennsylvania,Warren County,YES,NO
+42,127,42127,Pennsylvania,Wayne County,NO,YES
+42,131,42131,Pennsylvania,Wyoming County,YES,YES
+45,017,45017,South Carolina,Calhoun County,YES,YES
+45,039,45039,South Carolina,Fairfield County,YES,YES
+45,055,45055,South Carolina,Kershaw County,YES,YES
+45,063,45063,South Carolina,Lexington County,YES,YES
+45,079,45079,South Carolina,Richland County,YES,YES
+45,081,45081,South Carolina,Saluda County,YES,YES
+48,001,48001,Texas,Anderson County,YES,YES
+48,005,48005,Texas,Angelina County,YES,YES
+48,007,48007,Texas,Aransas County,YES,YES
+48,015,48015,Texas,Austin County,YES,YES
+48,025,48025,Texas,Bee County,YES,YES
+48,037,48037,Texas,Bowie County,YES,YES
+48,039,48039,Texas,Brazoria County,YES,YES
+48,047,48047,Texas,Brooks County,YES,YES
+48,057,48057,Texas,Calhoun County,YES,YES
+48,063,48063,Texas,Camp County,YES,YES
+48,067,48067,Texas,Cass County,YES,YES
+48,071,48071,Texas,Chambers County,YES,YES
+48,073,48073,Texas,Cherokee County,YES,YES
+48,089,48089,Texas,Colorado County,YES,YES
+48,093,48093,Texas,Comanche County,YES,YES
+48,097,48097,Texas,Cooke County,YES,YES
+48,119,48119,Texas,Delta County,YES,YES
+48,123,48123,Texas,DeWitt County,YES,YES
+48,127,48127,Texas,Dimmit County,YES,YES
+48,131,48131,Texas,Duval County,YES,YES
+48,133,48133,Texas,Eastland County,YES,YES
+48,137,48137,Texas,Edwards County,YES,YES
+48,141,48141,Texas,El Paso County,YES,YES
+48,143,48143,Texas,Erath County,YES,YES
+48,147,48147,Texas,Fannin County,YES,YES
+48,157,48157,Texas,Fort Bend County,YES,YES
+48,159,48159,Texas,Franklin County,YES,YES
+48,163,48163,Texas,Frio County,NO,YES
+48,167,48167,Texas,Galveston County,YES,YES
+48,175,48175,Texas,Goliad County,YES,YES
+48,177,48177,Texas,Gonzales County,YES,YES
+48,183,48183,Texas,Gregg County,YES,YES
+48,199,48199,Texas,Hardin County,YES,YES
+48,201,48201,Texas,Harris County,YES,YES
+48,203,48203,Texas,Harrison County,YES,YES
+48,213,48213,Texas,Henderson County,YES,YES
+48,215,48215,Texas,Hidalgo County,YES,YES
+48,221,48221,Texas,Hood County,NO,YES
+48,223,48223,Texas,Hopkins County,YES,YES
+48,225,48225,Texas,Houston County,YES,YES
+48,229,48229,Texas,Hudspeth County,YES,YES
+48,237,48237,Texas,Jack County,YES,YES
+48,239,48239,Texas,Jackson County,YES,YES
+48,241,48241,Texas,Jasper County,YES,YES
+48,245,48245,Texas,Jefferson County,YES,YES
+48,247,48247,Texas,Jim Hogg County,YES,YES
+48,249,48249,Texas,Jim Wells County,YES,YES
+48,255,48255,Texas,Karnes County,YES,YES
+48,261,48261,Texas,Kenedy County,YES,YES
+48,271,48271,Texas,Kinney County,YES,YES
+48,273,48273,Texas,Kleberg County,YES,YES
+48,277,48277,Texas,Lamar County,YES,YES
+48,283,48283,Texas,La Salle County,YES,YES
+48,285,48285,Texas,Lavaca County,YES,YES
+48,291,48291,Texas,Liberty County,YES,YES
+48,297,48297,Texas,Live Oak County,YES,YES
+48,311,48311,Texas,McMullen County,YES,YES
+48,315,48315,Texas,Marion County,YES,YES
+48,321,48321,Texas,Matagorda County,YES,YES
+48,323,48323,Texas,Maverick County,YES,YES
+48,337,48337,Texas,Montague County,YES,YES
+48,339,48339,Texas,Montgomery County,YES,YES
+48,343,48343,Texas,Morris County,YES,YES
+48,347,48347,Texas,Nacogdoches County,YES,YES
+48,349,48349,Texas,Navarro County,YES,YES
+48,351,48351,Texas,Newton County,YES,YES
+48,355,48355,Texas,Nueces County,YES,YES
+48,361,48361,Texas,Orange County,YES,YES
+48,363,48363,Texas,Palo Pinto County,YES,YES
+48,365,48365,Texas,Panola County,YES,YES
+48,373,48373,Texas,Polk County,YES,YES
+48,379,48379,Texas,Rains County,YES,YES
+48,385,48385,Texas,Real County,YES,YES
+48,387,48387,Texas,Red River County,YES,YES
+48,391,48391,Texas,Refugio County,YES,YES
+48,401,48401,Texas,Rusk County,YES,YES
+48,403,48403,Texas,Sabine County,YES,YES
+48,405,48405,Texas,San Augustine County,YES,YES
+48,407,48407,Texas,San Jacinto County,YES,YES
+48,409,48409,Texas,San Patricio County,YES,YES
+48,419,48419,Texas,Shelby County,YES,YES
+48,425,48425,Texas,Somervell County,NO,YES
+48,427,48427,Texas,Starr County,YES,YES
+48,429,48429,Texas,Stephens County,YES,YES
+48,449,48449,Texas,Titus County,YES,YES
+48,455,48455,Texas,Trinity County,YES,YES
+48,457,48457,Texas,Tyler County,YES,YES
+48,459,48459,Texas,Upshur County,YES,YES
+48,463,48463,Texas,Uvalde County,YES,YES
+48,465,48465,Texas,Val Verde County,YES,YES
+48,467,48467,Texas,Van Zandt County,YES,YES
+48,469,48469,Texas,Victoria County,YES,YES
+48,473,48473,Texas,Waller County,YES,YES
+48,479,48479,Texas,Webb County,YES,YES
+48,481,48481,Texas,Wharton County,YES,YES
+48,489,48489,Texas,Willacy County,YES,YES
+48,499,48499,Texas,Wood County,YES,YES
+48,503,48503,Texas,Young County,YES,YES
+48,505,48505,Texas,Zapata County,YES,YES
+48,507,48507,Texas,Zavala County,YES,YES
+53,005,53005,Washington,Benton County,YES,YES
+53,015,53015,Washington,Cowlitz County,YES,YES
+53,021,53021,Washington,Franklin County,YES,YES
+53,057,53057,Washington,Skagit County,YES,YES
+53,073,53073,Washington,Whatcom County,YES,YES
+54,001,54001,West Virginia,Barbour County,YES,YES
+54,007,54007,West Virginia,Braxton County,YES,YES
+54,009,54009,West Virginia,Brooke County,YES,YES
+54,011,54011,West Virginia,Cabell County,YES,YES
+54,013,54013,West Virginia,Calhoun County,YES,YES
+54,017,54017,West Virginia,Doddridge County,YES,YES
+54,021,54021,West Virginia,Gilmer County,YES,YES
+54,023,54023,West Virginia,Grant County,YES,YES
+54,025,54025,West Virginia,Greenbrier County,YES,YES
+54,029,54029,West Virginia,Hancock County,YES,YES
+54,031,54031,West Virginia,Hardy County,YES,YES
+54,033,54033,West Virginia,Harrison County,YES,YES
+54,035,54035,West Virginia,Jackson County,YES,YES
+54,041,54041,West Virginia,Lewis County,YES,YES
+54,043,54043,West Virginia,Lincoln County,YES,YES
+54,045,54045,West Virginia,Logan County,YES,YES
+54,047,54047,West Virginia,McDowell County,YES,YES
+54,049,54049,West Virginia,Marion County,YES,YES
+54,051,54051,West Virginia,Marshall County,YES,YES
+54,053,54053,West Virginia,Mason County,YES,YES
+54,055,54055,West Virginia,Mercer County,YES,YES
+54,057,54057,West Virginia,Mineral County,YES,YES
+54,059,54059,West Virginia,Mingo County,YES,YES
+54,063,54063,West Virginia,Monroe County,YES,YES
+54,065,54065,West Virginia,Morgan County,YES,NO
+54,067,54067,West Virginia,Nicholas County,YES,YES
+54,069,54069,West Virginia,Ohio County,YES,YES
+54,071,54071,West Virginia,Pendleton County,YES,YES
+54,073,54073,West Virginia,Pleasants County,YES,YES
+54,075,54075,West Virginia,Pocahontas County,YES,YES
+54,079,54079,West Virginia,Putnam County,YES,YES
+54,083,54083,West Virginia,Randolph County,YES,YES
+54,085,54085,West Virginia,Ritchie County,YES,YES
+54,087,54087,West Virginia,Roane County,YES,YES
+54,089,54089,West Virginia,Summers County,YES,YES
+54,091,54091,West Virginia,Taylor County,YES,YES
+54,093,54093,West Virginia,Tucker County,YES,YES
+54,095,54095,West Virginia,Tyler County,YES,YES
+54,097,54097,West Virginia,Upshur County,YES,YES
+54,099,54099,West Virginia,Wayne County,YES,YES
+54,101,54101,West Virginia,Webster County,YES,YES
+54,103,54103,West Virginia,Wetzel County,YES,YES
+54,105,54105,West Virginia,Wirt County,YES,YES
+54,107,54107,West Virginia,Wood County,YES,YES
+54,109,54109,West Virginia,Wyoming County,YES,YES
+55,059,55059,Wisconsin,Kenosha County,YES,NO
+72,015,72015,Puerto Rico,Arroyo Municipio,YES,YES
+72,057,72057,Puerto Rico,Guayama Municipio,YES,YES
+72,109,72109,Puerto Rico,Patillas Municipio,YES,YES

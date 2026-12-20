@@ -1,0 +1,55 @@
+geoid_tract_2020,geoid_county_2020,State_Name,County_Name,Tract_Type,Reason
+01019955702,01019,Alabama,Cherokee County,Mine closure,"Data Update (Eligible since Jan. 1, 2023)"
+01019955802,01019,Alabama,Cherokee County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+01049961000,01049,Alabama,DeKalb County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+01049961300,01049,Alabama,DeKalb County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+04005945100,04005,Arizona,Coconino County,Directly adjoining,Directly Adjoining New Closure
+04017940008,04017,Arizona,Navajo County,Directly adjoining,Directly Adjoining New Closure
+04017940012,04017,Arizona,Navajo County,Directly adjoining,Directly Adjoining New Closure
+04017942400,04017,Arizona,Navajo County,Directly adjoining,Directly Adjoining New Closure
+13055010300,13055,Georgia,Chattooga County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+17065973300,17065,Illinois,Hamilton County,Directly adjoining,Directly Adjoining New Closure
+23031037000,23031,Maine,York County,Directly adjoining,Directly Adjoining New Closure
+23031038002,23031,Maine,York County,Directly adjoining,Directly Adjoining New Closure
+29007950300,29007,Missouri,Audrain County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29019001901,29019,Missouri,Boone County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29019001904,29019,Missouri,Boone County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29041470300,29041,Missouri,Chariton County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29089960100,29089,Missouri,Howard County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29137960300,29137,Missouri,Monroe County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29175490100,29175,Missouri,Randolph County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29175490200,29175,Missouri,Randolph County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29175490400,29175,Missouri,Randolph County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29175490500,29175,Missouri,Randolph County,Directly adjoining,"Directly Adjoining Data Update Closure (Eligible since Jan. 1, 2023)"
+29175490600,29175,Missouri,Randolph County,Mine closure,"Data Update (Eligible since Jan. 1, 2023)"
+33015069100,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+33015069200,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+33015069300,33015,New Hampshire,Rockingham County,Generating unit retirement,New Retirement
+33015107100,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+33015107200,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+33015107400,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+33015107500,33015,New Hampshire,Rockingham County,Directly adjoining,Directly Adjoining New Closure
+39009973800,39009,Ohio,Athens County,Directly adjoining,Directly Adjoining New Closure
+39079957200,39079,Ohio,Jackson County,Directly adjoining,Directly Adjoining New Closure
+39163953000,39163,Ohio,Vinton County,Directly adjoining,Directly Adjoining New Closure
+39163953100,39163,Ohio,Vinton County,Directly adjoining,Directly Adjoining New Closure
+40079040102,40079,Oklahoma,Le Flore County,Directly adjoining,Directly Adjoining New Closure
+40079040198,40079,Oklahoma,Le Flore County,Directly adjoining,Directly Adjoining New Closure
+40135030401,40135,Oklahoma,Sequoyah County,Directly adjoining,Directly Adjoining New Closure
+40135030404,40135,Oklahoma,Sequoyah County,Directly adjoining,Directly Adjoining New Closure
+42015951400,42015,Pennsylvania,Bradford County,Directly adjoining,Directly Adjoining New Closure
+42051260401,42051,Pennsylvania,Fayette County,Directly adjoining,Directly Adjoining New Closure
+42079217500,42079,Pennsylvania,Luzerne County,Directly adjoining,Directly Adjoining New Closure
+42079217600,42079,Pennsylvania,Luzerne County,Directly adjoining,Directly Adjoining New Closure
+42081010100,42081,Pennsylvania,Lycoming County,Directly adjoining,Directly Adjoining New Closure
+42081010200,42081,Pennsylvania,Lycoming County,Directly adjoining,Directly Adjoining New Closure
+42117950500,42117,Pennsylvania,Tioga County,Directly adjoining,Directly Adjoining New Closure
+42117950700,42117,Pennsylvania,Tioga County,Directly adjoining,Directly Adjoining New Closure
+42117950900,42117,Pennsylvania,Tioga County,Directly adjoining,Directly Adjoining New Closure
+42117951000,42117,Pennsylvania,Tioga County,Mine closure,New Closure
+42129806300,42129,Pennsylvania,Westmoreland County,Directly adjoining,Directly Adjoining New Closure
+42129806400,42129,Pennsylvania,Westmoreland County,Directly adjoining,Directly Adjoining New Closure
+49023010200,49023,Utah,Juab County,Directly adjoining,Directly Adjoining New Closure
+49027974100,49027,Utah,Millard County,Generating unit retirement,New Retirement
+49027974200,49027,Utah,Millard County,Directly adjoining,Directly Adjoining New Closure
+49027974300,49027,Utah,Millard County,Directly adjoining,Directly Adjoining New Closure
